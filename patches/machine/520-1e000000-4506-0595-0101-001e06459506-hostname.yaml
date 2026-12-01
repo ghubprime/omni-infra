@@ -1,0 +1,19 @@
+metadata:
+    namespace: default
+    type: ConfigPatches.omni.sidero.dev
+    id: 520-1e000000-4506-0595-0101-001e06459506-hostname
+    labels:
+      omni.sidero.dev/machine: 1e000000-4506-0595-0101-001e06459506
+    annotations:
+      description: talos-pyf-pz9 (192.168.8.101) - pinned hostname
+      name: 520-1e000000-4506-0595-0101-001e06459506-hostname
+spec:
+  data: |-
+    # Pins the hostname. Talos' default hostname is derived from the machine ID, which a STATE wipe
+    # (Omni machine removal / re-add, reset) regenerates - that renamed every node once already and
+    # would break Ceph, which places OSDs and mons by kubernetes.io/hostname and names CRUSH hosts
+    # after it. Value = the name the node has today (2026-12-01).
+    apiVersion: v1alpha1
+    kind: HostnameConfig
+    hostname: talos-pyf-pz9
+    auto: "off"
