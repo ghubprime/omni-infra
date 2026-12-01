@@ -1,0 +1,24 @@
+metadata:
+    namespace: default
+    type: ConfigPatches.omni.sidero.dev
+    id: 510-1e000000-4506-fb95-0101-001e064595fc-ephemeral
+    labels:
+      omni.sidero.dev/machine: 1e000000-4506-fb95-0101-001e064595fc
+    annotations:
+      description: talos-23m-4vp (192.168.8.197) - EPHEMERAL on the SA510 SSD
+      name: 510-1e000000-4506-fb95-0101-001e064595fc-ephemeral
+spec:
+  data: |-
+    # Moves /var (EPHEMERAL: images, etcd, kubelet, logs, /var/lib/rook) off the 31 GB eMMC onto
+    # the free ~80 GiB at the end of the WD SA510 SATA SSD. The SSD's first partition (152 GiB,
+    # LVM VG 'ceph-db') holds the Ceph OSD DBs and must not be touched; Talos allocates EPHEMERAL in
+    # the unallocated space after it. The selector matches only that SSD: the HDDs are rotational
+    # and the eMMC is the system disk.
+    # Only honoured when EPHEMERAL is next provisioned (talosctl reset --system-labels-to-wipe
+    # EPHEMERAL). See Knowledge/ephemeral-relocation-plan-2026-12.md.
+    apiVersion: v1alpha1
+    kind: VolumeConfig
+    name: EPHEMERAL
+    provisioning:
+      diskSelector:
+        match: disk.transport == 'sata' && !disk.rotational && !system_disk
