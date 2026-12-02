@@ -7,7 +7,7 @@ metadata:
 ---
 apiVersion: v1
 data:
-  clusterConfigHash: db865a5feed93e5574dacb5152edfea1a1649f2e
+  clusterConfigHash: 239c05f9208af2d60f6ca7f46c643bccb3476ede
   clusterConfigPath: /patches
 kind: ConfigMap
 metadata:
